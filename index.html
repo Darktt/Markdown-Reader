@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src data: blob: https: http:; font-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><title>Markdown 閱讀器</title>
+<script src="./js/theme.js"></script>
+<link rel="stylesheet" href="./css/reader.css"></head><body>
+<header><div class="logo"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="9" fill="#076f65"/><path d="M7 24V12l6 7 6-7v12M26 11v13m-5-5 5 5 5-5" stroke="white" fill="none" stroke-width="2.3" stroke-linejoin="round"/></svg><span>Markdown 閱讀器</span></div>
+<select id="theme" aria-label="外觀模式" title="外觀模式"><option value="auto">跟隨系統</option><option value="dark">深色</option><option value="light">淺色</option></select>
+<button id="toggle" hidden>原始碼</button><button data-act="paste">貼上文字</button><button data-act="folder">開啟資料夾</button><button data-act="open" class="primary">開啟檔案</button></header>
+<input id="files" type="file" multiple hidden><input id="folder" type="file" webkitdirectory multiple hidden>
+<div id="welcome"><div id="drop">
+<svg width="166" height="128" viewBox="0 0 166 128" fill="none" aria-hidden="true"><ellipse cx="83" cy="114" rx="62" ry="7" fill="#edf4f3"/><g transform="rotate(-12 75 65)"><rect x="37" y="16" width="74" height="92" rx="9" fill="#b4dfd3" stroke="#50978b" stroke-width="1.5"/></g><g transform="rotate(7 88 65)" stroke-width="2"><path d="M57 18q0-8 8-8h45l22 22v69q0 8-8 8H65q-8 0-8-8z" fill="#fff" stroke="#234950"/><path d="M110 10v16q0 6 6 6h16" fill="#d8f2e9" stroke="#234950"/><path d="M71 37h23M71 49h46M71 60h36M71 71h42" stroke="#83a8a6" stroke-width="4" stroke-linecap="round"/></g><circle cx="117" cy="92" r="23" fill="#076f65"/><path d="M117 103V81m-9 9 9-9 9 9" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 53h14m-7-7v14m117-46h10m-5-5v10" stroke="#dc9c38" stroke-width="2.5"/></svg>
+<h1>將 Markdown 檔案拖到這裡</h1><p>支援標題目錄、表格、程式碼與 Mermaid 流程圖</p>
+<div class="row"><button class="primary" data-act="open">選擇檔案</button><button data-act="paste">貼上文字</button></div></div>
+<p>檔案在本機處理。若文件包含相對路徑的圖片或其他 Markdown 連結，請使用「開啟資料夾」。</p></div>
+<div id="layout" hidden><aside><select id="picker" aria-label="切換文件" hidden></select><strong id="name"></strong><div id="info"></div><nav aria-label="目錄"></nav></aside><main><article></article><pre id="raw" hidden></pre></main></div>
+<dialog><strong>貼上 Markdown 文字</strong><textarea placeholder="# 文件標題" aria-label="Markdown 文字"></textarea><div class="row"><button id="cancel">取消</button><button class="primary" id="preview">預覽</button></div></dialog><div id="notice" role="status" hidden></div>
+<script src="./js/vendor/marked.min.js"></script>
+<script src="./js/vendor/purify.min.js"></script>
+<script src="./js/vendor/mermaid.min.js"></script>
+<script src="./js/reader.js"></script></body></html>
