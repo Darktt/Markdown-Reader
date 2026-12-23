@@ -1,5 +1,7 @@
 # Markdown Reader
 
+[開啟線上版 Markdown Reader](https://darktt.github.io/Markdown-Reader/)
+
 直接用瀏覽器閱讀本機 Markdown 文件，支援章節目錄、表格、任務清單、程式碼區塊與 Mermaid 圖表。無須安裝套件或啟動伺服器。
 
 ## 快速開始
